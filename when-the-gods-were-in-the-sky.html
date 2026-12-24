@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the Gods Were in the Sky - Timeline</title>
+<!--
+  Snapshot of the vault notes in Timelines/Events/, made 2026-12-24.
+  To refresh: replace the JSON in <script id="data">. One object per event note:
+  t title, p note path without .md, s date_start, e date_end, d date_label,
+  st stance, g group, src source note, a article, x short description.
+-->
+<style>
+:root{--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--line:#c2c2c2;--accent:#1b64be;--hover:#eef4fc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--line:#474747;--accent:#6aabf1;--hover:#262c34;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{padding:16px;border-right:1px solid var(--grid);background:var(--card)}
+.stick{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:2px}
+h1{font-size:18px;margin:0 0 12px}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+legend,.lab{font-weight:600;margin-bottom:4px;padding:0;display:block}
+input,select,button{font:inherit;color:inherit}
+input[type=number],input[type=search],select,button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-width:0}
+button{cursor:pointer}button:hover{background:var(--hover)}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.yr{display:grid;grid-template-columns:38px minmax(0,1fr) 68px;gap:6px;align-items:center;margin-bottom:6px}
+.ck{display:flex;gap:7px;align-items:center;padding:2px 0;cursor:pointer}
+.ck .n{margin-left:auto;color:var(--ink2);font-variant-numeric:tabular-nums}
+.full{width:100%}
+main{padding:16px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.bar .sp{flex:1}
+#count{color:var(--ink2);margin:0 0 8px}
+.chart{background:var(--card);border:1px solid var(--grid);border-radius:8px}
+.axis,.row{display:grid;grid-template-columns:104px minmax(0,1fr)}
+.axis{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
+.axis .pl{position:relative;height:28px;overflow:hidden}
+.axis span{position:absolute;top:5px;transform:translateX(-50%);font-size:12px;color:var(--ink2);white-space:nowrap}
+.dates{position:relative;border-right:1px solid var(--grid)}
+.dates div,.sh{font-size:12px;color:var(--ink2);text-align:right;padding-right:8px;white-space:nowrap}
+.dates div{position:absolute;right:0;line-height:22px;font-variant-numeric:tabular-nums}
+.sh{line-height:28px}.ic{width:20px;text-align:center;flex:none}
+.row .pl{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y}
+.pl.drag{cursor:grabbing}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.ev{position:absolute;height:24px;color:var(--ink);text-decoration:none;border-radius:5px}
+.ev:hover,.ev:focus-visible{background:var(--hover);z-index:2}
+.ev:focus-visible{outline-offset:-2px}
+.ev .b{position:absolute;top:3px}
+.ev .tx{position:absolute;top:2px;font-size:12px;line-height:18px;white-space:nowrap}
+.ev .span{position:absolute;bottom:0;height:4px;border-radius:2px}
+.b{display:inline-flex;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex:none;line-height:1}
+.empty{padding:40px;text-align:center;color:var(--ink2)}
+#tip{position:fixed;z-index:20;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;box-shadow:0 4px 18px #0003;pointer-events:none}
+#tip b{display:block}#tip span{color:var(--ink2);display:block}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+td a{color:var(--accent)}td.nw{white-space:nowrap}
+dialog{width:min(1000px,94vw);height:88vh;max-height:none;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0008}
+.dh{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--grid)}
+.dh div{flex:1;min-width:0}.dh h2{font-size:16px;margin:0}.dh p{margin:0;color:var(--ink2)}
+.dh a{color:var(--accent);white-space:nowrap}
+iframe{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{border-right:0;border-bottom:1px solid var(--grid)}.stick{position:static;max-height:none}.axis,.row{grid-template-columns:78px minmax(0,1fr)}.dates div,.sh{font-size:11px;padding-right:5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="stick">
+  <h1>When the Gods Were in the Sky - Timeline</h1>
+  <form id="years"><fieldset><legend>Years</legend>
+    <div class="yr"><label for="fy">From</label><input type="number" id="fy" min="0" step="any"><select id="fe" aria-label="From era"><option>BCE<option>CE</select></div>
+    <div class="yr"><label for="ty">To</label><input type="number" id="ty" min="0" step="any"><select id="te" aria-label="To era"><option>BCE<option>CE</select></div>
+    <button class="full">Show these years</button>
+    <div id="yerr" role="alert"></div>
+  </fieldset></form>
+  <fieldset><label class="lab" for="q">Search</label><input class="full" type="search" id="q" placeholder="Title or description"></fieldset>
+  <fieldset id="fg"><legend>Type of event</legend></fieldset>
+  <fieldset id="fst"><legend>Stance</legend></fieldset>
+  <fieldset id="fce"><legend>Dates</legend></fieldset>
+  <fieldset id="fa"><legend>Article</legend></fieldset>
+  <button class="full" id="reset">Reset everything</button>
+</div></aside>
+<main>
+  <div class="bar" id="presets"></div>
+  <div class="bar">
+    <button id="zi">Zoom in</button><button id="zo">Zoom out</button><button id="pl">← Earlier</button><button id="pr">Later →</button>
+    <label>Scale <select id="scale"><option value="log">Compressed (more room for recent years)<option value="lin">Even</select></label>
+    <span class="sp"></span><button id="view" aria-pressed="false">Show as table</button>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div id="out"></div>
+</main>
+</div>
+<div id="tip" hidden></div>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><div><h2 id="dt"></h2><p id="dd"></p></div><a id="dl" target="_blank" rel="noopener">Open in new tab</a><button id="dx">Close</button></div>
+  <iframe id="df" title="Obsidian Publish page"></iframe>
+</dialog>
+<script id="data" type="application/json">[{"t": "Greenland cold period GS20", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Greenland cold period GS20", "s": -72100, "e": -70600, "d": "began 74,000-74,200 years ago, lasted about 1,500 years", "st": "mainstream", "g": "climate", "src": "Gods 16 - Laurasian and Gondwana Myths", "a": "When the Gods Were in the Sky", "x": "Started around the time of the Toba eruption."}, {"t": "Laurasian mythology born about 70,000 years ago (this article)", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Laurasian mythology born about 70,000 years ago (this article)", "s": -68000, "e": null, "d": "c. 70,000 years ago", "st": "alternative", "g": "history", "src": "Gods 16 - Laurasian and Gondwana Myths", "a": "When the Gods Were in the Sky", "x": "The other article on Witzel's theory puts it after 40,000 years ago."}, {"t": "Gilgamesh rules Uruk, if he lived", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Gilgamesh rules Uruk, if he lived", "s": -2700, "e": -2500, "d": "2700 BC to 2500 BC", "st": "disputed", "g": "history", "src": "Gods 07 - The Early Stories of Gilgamesh", "a": "When the Gods Were in the Sky", "x": "No inscription names him as a living king."}, {"t": "Indo-Europeans arrive in Anatolia (reading of the Zalpa tale)", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Indo-Europeans arrive in Anatolia (reading of the Zalpa tale)", "s": -2200, "e": -2000, "d": "end of the 3rd millennium BC", "st": "disputed", "g": "history", "src": "Gods 11 - Zalpa, Appu and the Two Brothers", "a": "When the Gods Were in the Sky", "x": "Some scholars see it behind the myth."}, {"t": "First Intermediate Period in Egypt", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/First Intermediate Period in Egypt", "s": -2050, "e": -1950, "d": "c. 2000 BC, about one century", "st": "mainstream", "g": "history", "src": "Gods 23 - Raising the Djed", "a": "When the Gods Were in the Sky", "x": "Between the Old and the Middle Kingdom."}, {"t": "Gilgamesh stories written under King Shulgi", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Gilgamesh stories written under King Shulgi", "s": -2000, "e": null, "d": "around 2000 BC", "st": "mainstream", "g": "history", "src": "Gods 07 - The Early Stories of Gilgamesh", "a": "When the Gods Were in the Sky", "x": "They served to support the king."}, {"t": "Indo-Aryans and Iranians separate", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Indo-Aryans and Iranians separate", "s": -2000, "e": null, "d": "before 2,000 BC, or so", "st": "mainstream", "g": "history", "src": "Gods 18 - The World of the Rig Veda", "a": "When the Gods Were in the Sky", "x": "They had lived on the steppes of southern Russia."}, {"t": "Old Babylonian Epic of Gilgamesh composed", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Old Babylonian Epic of Gilgamesh composed", "s": -1800, "e": -1600, "d": "Old Babylonian period - 1800-1600 BC", "st": "mainstream", "g": "history", "src": "Gods 08 - The Flood and the Making of the Epic", "a": "When the Gods Were in the Sky", "x": "Built from earlier stories."}, {"t": "Hattusili I destroys Zalpa", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Hattusili I destroys Zalpa", "s": -1650, "e": -1620, "d": "reign of Hattusili I (Claude estimated)", "st": "mainstream", "g": "history", "src": "Gods 11 - Zalpa, Appu and the Two Brothers", "a": "When the Gods Were in the Sky", "x": "Historical end of a tale that begins as a myth."}, {"t": "Second Intermediate Period in Egypt", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Second Intermediate Period in Egypt", "s": -1650, "e": -1550, "d": "around 1600 BC, about one century", "st": "mainstream", "g": "history", "src": "Gods 23 - Raising the Djed", "a": "When the Gods Were in the Sky", "x": "Between the Middle and the New Kingdom."}, {"t": "Hittites perform the ritual of the Vanishing God", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Hittites perform the ritual of the Vanishing God", "s": -1600, "e": -1200, "d": "no date in the article (Claude estimated)", "st": "mainstream", "g": "history", "src": "Gods 09 - The Tale of the Vanishing God", "a": "When the Gods Were in the Sky", "x": "A script with speakers, stage set and props."}, {"t": "Myth of Atrahasis composed", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Myth of Atrahasis composed", "s": -1600, "e": null, "d": "about 1600 BC", "st": "mainstream", "g": "history", "src": "Gods 08 - The Flood and the Making of the Epic", "a": "When the Gods Were in the Sky", "x": "Source of the flood story in the Epic of Gilgamesh."}, {"t": "Epic of Gilgamesh put into Hurrian and Hittite", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Epic of Gilgamesh put into Hurrian and Hittite", "s": -1500, "e": -1200, "d": "Middle Babylonian period (Claude estimated)", "st": "mainstream", "g": "history", "src": "Gods 08 - The Flood and the Making of the Epic", "a": "When the Gods Were in the Sky", "x": "Found in Anatolia."}, {"t": "Gilgamesh and Humbaba shown on seals and reliefs", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Gilgamesh and Humbaba shown on seals and reliefs", "s": -1500, "e": -400, "d": "15th to 5th centuries BC", "st": "mainstream", "g": "archaeology", "src": "Gods 08 - The Flood and the Making of the Epic", "a": "When the Gods Were in the Sky", "x": "Almost the only scene of the epic in art."}, {"t": "Zarathustra teaches a final victory over evil", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Zarathustra teaches a final victory over evil", "s": -1500, "e": -1200, "d": "no date in the article (Claude estimated)", "st": "disputed", "g": "history", "src": "Gods 19 - Zarathustra's New Teaching", "a": "When the Gods Were in the Sky", "x": "Scholars disagree widely about the date."}, {"t": "Kumarbi myth kept in the Hittite archives", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Kumarbi myth kept in the Hittite archives", "s": -1400, "e": -1200, "d": "no date in the article (Claude estimated)", "st": "mainstream", "g": "history", "src": "Gods 12 - Kumarbi and Hesiod's Theogony", "a": "When the Gods Were in the Sky", "x": "Resembles the Theogony of Hesiod."}, {"t": "Mursili II prays about his father's sin", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Mursili II prays about his father's sin", "s": -1321, "e": -1295, "d": "reign of Mursili II (Claude estimated)", "st": "mainstream", "g": "history", "src": "Gods 14 - The Hittite Gods and Their Worshippers", "a": "When the Gods Were in the Sky", "x": "Guilt passes from father to son."}, {"t": "Seti I shown raising the Djed column", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Seti I shown raising the Djed column", "s": -1300, "e": null, "d": "c. 1300 BC", "st": "mainstream", "g": "archaeology", "src": "Gods 23 - Raising the Djed", "a": "When the Gods Were in the Sky", "x": "Wall painting in the temple at Abydos."}, {"t": "Third Intermediate Period in Egypt", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Third Intermediate Period in Egypt", "s": -1050, "e": -650, "d": "from around 1050 BC, for four centuries", "st": "mainstream", "g": "history", "src": "Gods 23 - Raising the Djed", "a": "When the Gods Were in the Sky", "x": "Between the New Kingdom and the Late Period."}, {"t": "Homer and Hesiod give the Greek gods their names (Herodotus)", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Homer and Hesiod give the Greek gods their names (Herodotus)", "s": -850, "e": null, "d": "no more than 400 years before Herodotus (Claude estimated)", "st": "tradition", "g": "history", "src": "Gods 12 - Kumarbi and Hesiod's Theogony", "a": "When the Gods Were in the Sky", "x": "Opinion of Herodotus."}, {"t": "Greeks settle at Al Mina", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Greeks settle at Al Mina", "s": -800, "e": -750, "d": "early 8th century BC", "st": "mainstream", "g": "archaeology", "src": "Gods 13 - Ullikummi and Typhon", "a": "When the Gods Were in the Sky", "x": "On the flank of Mount Kasios in northern Syria."}, {"t": "Epics of the Theban Cycle written down", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Epics of the Theban Cycle written down", "s": -750, "e": -500, "d": "probably between 750 and 500 BC", "st": "mainstream", "g": "history", "src": "Gods 12 - Kumarbi and Hesiod's Theogony", "a": "When the Gods Were in the Sky", "x": "Four epics, now lost."}, {"t": "Magi of western Iran become Zoroastrian", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Magi of western Iran become Zoroastrian", "s": -700, "e": -600, "d": "by the seventh century BC", "st": "mainstream", "g": "history", "src": "Gods 19 - Zarathustra's New Teaching", "a": "When the Gods Were in the Sky", "x": "Hereditary priests take up the new religion."}, {"t": "Cyrus the Great rules Persia", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Cyrus the Great rules Persia", "s": -549, "e": null, "d": "c. 549 BC", "st": "mainstream", "g": "history", "src": "Gods 19 - Zarathustra's New Teaching", "a": "When the Gods Were in the Sky", "x": "Most likely a Zoroastrian, according to the article."}, {"t": "Berossus writes a history of Babylonia in Greek", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Berossus writes a history of Babylonia in Greek", "s": -280, "e": -261, "d": "280-261 BC", "st": "mainstream", "g": "history", "src": "Gods 08 - The Flood and the Making of the Epic", "a": "When the Gods Were in the Sky", "x": "Drawn from cuneiform documents."}, {"t": "Latest known fragment of the Epic of Gilgamesh", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Latest known fragment of the Epic of Gilgamesh", "s": -100, "e": -1, "d": "1st century BC", "st": "mainstream", "g": "history", "src": "Gods 08 - The Flood and the Making of the Epic", "a": "When the Gods Were in the Sky", "x": "The epic disappears with cuneiform writing."}, {"t": "Events behind the story of Beowulf", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Events behind the story of Beowulf", "s": 495, "e": 533, "d": "495 to 533", "st": "disputed", "g": "history", "src": "Gods 25 - Horned Snakes, Hiawatha and Dragons in Ponds", "a": "When the Gods Were in the Sky", "x": "Hero and monster wrestle in a pond."}, {"t": "Dragons reported in Chinese ponds", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Dragons reported in Chinese ponds", "s": 503, "e": 524, "d": "503 and 524 AD", "st": "tradition", "g": "cosmic", "src": "Gods 25 - Horned Snakes, Hiawatha and Dragons in Ponds", "a": "When the Gods Were in the Sky", "x": "Associated with fireballs and broken trees."}, {"t": "Cometary explosions empty Britain (author's reading)", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Cometary explosions empty Britain (author's reading)", "s": 539, "e": null, "d": "after 539 AD", "st": "author view", "g": "cosmic", "src": "Gods 04 - King Arthur and the Red Dragon", "a": "When the Gods Were in the Sky", "x": "Offered as a reason why the Anglo-Saxons replaced the Britons."}, {"t": "Death of King Arthur", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Death of King Arthur", "s": 539, "e": null, "d": "AD 539", "st": "tradition", "g": "history", "src": "Gods 04 - King Arthur and the Red Dragon", "a": "When the Gods Were in the Sky", "x": "Scholars place a historical Arthur in the 5th century."}, {"t": "Taliesin composes his poems", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Taliesin composes his poems", "s": 540, "e": 560, "d": "mid-6th century", "st": "tradition", "g": "history", "src": "Gods 06 - Taliesin and the Evil Star", "a": "When the Gods Were in the Sky", "x": "He calls himself a former evil star."}, {"t": "Object falls on a council of tribes (Cusick)", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Object falls on a council of tribes (Cusick)", "s": 600, "e": null, "d": "about 600 AD", "st": "tradition", "g": "cosmic", "src": "Gods 25 - Horned Snakes, Hiawatha and Dragons in Ponds", "a": "When the Gods Were in the Sky", "x": "Hiawatha's meeting at Onondaga Lake."}, {"t": "Henry VII flies the red dragon at Bosworth", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Henry VII flies the red dragon at Bosworth", "s": 1485, "e": null, "d": "1485", "st": "mainstream", "g": "history", "src": "Gods 04 - King Arthur and the Red Dragon", "a": "When the Gods Were in the Sky", "x": "The dragon became the official flag of Wales in 1959."}, {"t": "Cortés arrives in the year 1 Reed", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Cortés arrives in the year 1 Reed", "s": 1519, "e": null, "d": "1519 AD", "st": "mainstream", "g": "history", "src": "Gods 26 - Quetzalcóatl and the Sun Ages", "a": "When the Gods Were in the Sky", "x": "Used to match the native calendar with the European one."}, {"t": "Annals of Quauhtitlan compiled", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Annals of Quauhtitlan compiled", "s": 1570, "e": null, "d": "around 1570 AD", "st": "mainstream", "g": "history", "src": "Gods 26 - Quetzalcóatl and the Sun Ages", "a": "When the Gods Were in the Sky", "x": "Tells of the end of Quetzalcóatl."}, {"t": "Cusick publishes the history of the Six Nations", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Cusick publishes the history of the Six Nations", "s": 1828, "e": null, "d": "1828", "st": "mainstream", "g": "history", "src": "Gods 25 - Horned Snakes, Hiawatha and Dragons in Ponds", "a": "When the Gods Were in the Sky", "x": "An early account of native history written by a Native American."}, {"t": "Loomis publishes 'Celtic Myth and Arthurian Romance'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Loomis publishes 'Celtic Myth and Arthurian Romance'", "s": 1927, "e": null, "d": "1927", "st": "mainstream", "g": "history", "src": "Gods 05 - The Holy Grail as a Stone", "a": "When the Gods Were in the Sky", "x": "Followed by The Grail in 1963."}, {"t": "Red dragon becomes the flag of Wales", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Red dragon becomes the flag of Wales", "s": 1959, "e": null, "d": "1959", "st": "mainstream", "g": "history", "src": "Gods 04 - King Arthur and the Red Dragon", "a": "When the Gods Were in the Sky", "x": "An older word for the dragon also means meteorite."}, {"t": "Loomis publishes 'The Grail'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Loomis publishes 'The Grail'", "s": 1963, "e": null, "d": "1963", "st": "mainstream", "g": "history", "src": "Gods 05 - The Holy Grail as a Stone", "a": "When the Gods Were in the Sky", "x": "Traces the bleeding lance to the spear of Lug."}, {"t": "Sagan and Druyan publish 'Comet'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Sagan and Druyan publish 'Comet'", "s": 1985, "e": null, "d": "1985", "st": "mainstream", "g": "history", "src": "Gods 06 - Taliesin and the Evil Star", "a": "When the Gods Were in the Sky", "x": "On comets as signs of misfortune."}, {"t": "Hoffner publishes 'Hittite Myths'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Hoffner publishes 'Hittite Myths'", "s": 1990, "e": null, "d": "1990", "st": "mainstream", "g": "history", "src": "Gods 10 - Illuyanka and the Dragon Slayers", "a": "When the Gods Were in the Sky", "x": "Source of the quoted translations."}, {"t": "Cohn publishes 'Cosmos, Chaos and the World to Come'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Cohn publishes 'Cosmos, Chaos and the World to Come'", "s": 1993, "e": null, "d": "1993", "st": "mainstream", "g": "history", "src": "Gods 17 - Unchanging Worlds of Egypt and Mesopotamia", "a": "When the Gods Were in the Sky", "x": "Traces the idea of an end of the world to Zarathustra."}, {"t": "Comet Hale-Bopp shows two tails", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Comet Hale-Bopp shows two tails", "s": 1997, "e": null, "d": "no date in the article (Claude estimated)", "st": "mainstream", "g": "cosmic", "src": "Gods 24 - Yggdrasil and Ragnarok", "a": "When the Gods Were in the Sky", "x": "A white dust tail and a blue ion tail."}, {"t": "Bryce publishes 'Life and Society in the Hittite World'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Bryce publishes 'Life and Society in the Hittite World'", "s": 2002, "e": null, "d": "2002", "st": "mainstream", "g": "history", "src": "Gods 10 - Illuyanka and the Dragon Slayers", "a": "When the Gods Were in the Sky", "x": "Main source on Hittite religion in the article."}, {"t": "Grondine publishes 'Man and Impact in the Americas'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Grondine publishes 'Man and Impact in the Americas'", "s": 2005, "e": null, "d": "2005", "st": "mainstream", "g": "history", "src": "Gods 25 - Horned Snakes, Hiawatha and Dragons in Ponds", "a": "When the Gods Were in the Sky", "x": "Native American accounts of impacts."}, {"t": "Settegast publishes 'When Zarathustra Spoke'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Settegast publishes 'When Zarathustra Spoke'", "s": 2005, "e": null, "d": "2005", "st": "mainstream", "g": "history", "src": "Gods 16 - Laurasian and Gondwana Myths", "a": "When the Gods Were in the Sky", "x": "On religion in the Neolithic."}, {"t": "Sweatman publishes 'Prehistory Decoded'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Sweatman publishes 'Prehistory Decoded'", "s": 2018, "e": null, "d": "2018", "st": "mainstream", "g": "history", "src": "Gods 16 - Laurasian and Gondwana Myths", "a": "When the Gods Were in the Sky", "x": "Listed as further reading."}, {"t": "Powell publishes 'Deadly Voyager'", "p": "Timelines/Events/When-the-Gods-Were-in-the-Sky/Powell publishes 'Deadly Voyager'", "s": 2020, "e": null, "d": "2020", "st": "mainstream", "g": "history", "src": "Gods 16 - Laurasian and Gondwana Myths", "a": "When the Gods Were in the Sky", "x": "On the comet strike of the Younger Dryas."}]</script>
+<script>
+const SITE='https://publish.obsidian.md/cassquotes/';
+const $=i=>document.getElementById(i);
+const EV=JSON.parse($('data').textContent);
+for(const e of EV)e.ce=e.d.includes('Claude estimated')?'claude':'source';
+const STANCE={mainstream:['M','#257de0','#fff'],disputed:['D','#f09a00','#191919'],alternative:['A','#7b3fc4','#fff'],'author view':['V','#d42a3c','#fff'],tradition:['T','#008a17','#fff']};
+const GROUP={climate:'Climate',cosmic:'Cosmic',earth:'Earth',life:'Life',archaeology:'Archaeology','giza-atlantis':'Giza and Atlantis',history:'History'};
+const ICON={climate:'❄️',cosmic:'☄️',earth:'🌋',life:'🐾',archaeology:'🏺','giza-atlantis':'🔱',history:'📜'};
+const ic=k=>ICON[k]||'•',gn=k=>GROUP[k]||k;
+const st=k=>STANCE[k]||['?','#666','#fff'];
+const NOW=2030,MIN=-75000;
+const PRESETS=[['All',MIN,NOW,'log'],['Bronze Age myths',-2800,-1150,'lin'],['Greece and Persia',-1150,50,'lin'],['Dragons and Arthur',470,620,'lin'],['Modern scholarship',1810,NOW,'lin']];
+const url=p=>SITE+p.split('/').map(s=>encodeURIComponent(s).replace(/%20/g,'+')).join('/');
+const fmt=y=>{const a=Math.round(Math.abs(y));const s=a>=10000?a.toLocaleString('en-US'):String(a);return y<0?s+' BCE':(y<1000?s+' CE':s)};
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const badge=k=>{const[l,c,i]=st(k),b=el('span','b',l);b.style.background=c;b.style.color=i;return b};
+let from=MIN,to=NOW,scale='log',table=false;
+const off={g:new Set,st:new Set,a:new Set,ce:new Set};
+// The compressed scale is logarithmic in years before 2060.
+const F=y=>scale=='log'?-Math.log10(2060-y):y, G=v=>scale=='log'?2060-Math.pow(10,-v):v;
+
+function checks(id,key,names){
+  const box=$(id),keys=[...new Set([...Object.keys(names),...EV.map(e=>e[key])])];
+  for(const k of keys){const n=EV.filter(e=>e[key]==k).length;if(!n)continue;
+    const l=el('label','ck'),c=el('input');c.type='checkbox';c.checked=true;
+    c.onchange=()=>{c.checked?off[key].delete(k):off[key].add(k);draw()};
+    l.append(c);if(key=='st')l.append(badge(k));if(key=='g')l.append(el('span','ic',ic(k)));l.append(el('span','',names[k]||k[0].toUpperCase()+k.slice(1)),el('span','n',n));box.append(l)}
+}
+checks('fg','g',GROUP);checks('fst','st',Object.fromEntries(Object.keys(STANCE).map(k=>[k,k[0].toUpperCase()+k.slice(1)])));checks('fa','a',{});checks('fce','ce',{source:'Given by the source',claude:'≈ Claude estimated'});
+for(const p of PRESETS){const b=el('button','',p[0]);b.onclick=()=>{scale=p[3];setRange(p[1],p[2])};$('presets').append(b)}
+
+function setRange(a,b){
+  a=Math.max(MIN,a);b=Math.min(NOW,b);if(b-a<2){const m=Math.min(NOW-1,Math.max(MIN+1,(a+b)/2));a=m-1;b=m+1}
+  from=a;to=b;draw();
+}
+function zoom(k,at=.5){const a=F(from),b=F(to),m=a+(b-a)*at,lo=F(MIN),hi=F(NOW);setRange(G(Math.max(lo,m-(m-a)*k)),G(Math.min(hi,m+(b-m)*k)))}
+function pan(d){const a=F(from),b=F(to),lo=F(MIN),hi=F(NOW);let s=(b-a)*d;s=Math.max(lo-a,Math.min(hi-b,s));setRange(G(a+s),G(b+s))}
+
+const ctx=document.createElement('canvas').getContext('2d');ctx.font='12px system-ui,"Segoe UI",sans-serif';
+const tw=s=>Math.ceil(ctx.measureText(s).width)+4;
+function ticks(W,X){
+  let c=[];
+  if(scale=='log')c=[-800000,-400000,-200000,-100000,-50000,-30000,-20000,-10000,-5000,-3000,-2000,-1000,1,500,1000,1500,1700,1800,1900,1950,1980,2000,2010,2020].filter(y=>y>=from&&y<=to);
+  if(c.length<3){const raw=(to-from)/Math.max(2,W/110),m=Math.pow(10,Math.floor(Math.log10(raw)));const s=Math.max(1,[1,2,5,10].map(k=>k*m).find(k=>k>=raw));c=[];for(let y=Math.ceil(from/s)*s;y<=to;y+=s)c.push(y||1)}
+  let last=-99;return c.filter(y=>{const x=X(y);if(x<36||x>W-36||x-last<84)return false;last=x;return true});
+}
+function open_(e){return ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button)return;ev.preventDefault();if(moved&&ev.detail)return;
+  hide();$('dt').textContent=e.t;$('dd').textContent=e.d+' · '+e.st+' · '+gn(e.g);$('dl').href=url(e.p);$('df').src=url(e.p);$('dlg').showModal()}}
+function tip(e,x,y){const t=$('tip');t.replaceChildren(el('b','',e.t),el('span','',e.d+' · '+e.st),el('span','',ic(e.g)+' '+gn(e.g)),document.createTextNode(e.x),el('span','',e.a));t.hidden=false;
+  const r=t.getBoundingClientRect();t.style.left=Math.max(4,Math.min(x+14,innerWidth-r.width-8))+'px';t.style.top=(y+18+r.height>innerHeight?Math.max(4,y-r.height-10):y+18)+'px'}
+const hide=()=>$('tip').hidden=true;
+function link(e,n){n.href=url(e.p);n.target='_blank';n.rel='noopener';n.onclick=open_(e);return n}
+
+function draw(){
+  hide();const abs=y=>Math.round(Math.abs(y)*10)/10;
+  $('fy').value=abs(from);$('fe').value=from<0?'BCE':'CE';$('ty').value=abs(to);$('te').value=to<0?'BCE':'CE';$('scale').value=scale;$('yerr').textContent='';
+  [...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(from-PRESETS[i][1])<.5&&Math.abs(to-PRESETS[i][2])<.5));
+  const q=$('q').value.trim().toLowerCase();
+  const list=EV.filter(e=>!off.g.has(e.g)&&!off.st.has(e.st)&&!off.a.has(e.a)&&!off.ce.has(e.ce)&&e.s<=to&&(e.e??e.s)>=from&&(!q||(e.t+' '+e.x+' '+e.d).toLowerCase().includes(q)));
+  $('count').textContent=`${list.length} of ${EV.length} events, ${fmt(from)} to ${fmt(to)}. Click an event to read it.`;
+  const out=$('out');
+  if(!list.length){out.replaceChildren(el('div','chart empty','No events match. Widen the years or tick more filters.'));return}
+  table?drawTable(out,list):drawChart(out,list);
+}
+function drawTable(out,list){
+  const w=el('div','chart tw'),t=el('table'),h=el('tr');['Date','Event','Type','Stance','Source'].forEach(x=>h.append(el('th','',x)));t.append(h);
+  for(const e of list){const r=el('tr'),c=el('td'),s=el('td','nw');c.append(link(e,el('a','',e.t)),el('div','',e.x));s.append(badge(e.st),' '+e.st);
+    r.append(el('td','',e.d),c,el('td','nw',ic(e.g)+' '+gn(e.g)),s,el('td','',e.src));t.append(r)}
+  w.append(t);out.replaceChildren(w);
+}
+function drawChart(out,list){
+  const chart=el('div','chart'),ax=el('div','axis'),apl=el('div','pl');ax.append(el('div','sh','Starts'),apl);chart.append(ax);out.replaceChildren(chart);
+  const W=apl.clientWidth,a=F(from),b=F(to),X=y=>(F(y)-a)/(b-a)*W,tk=ticks(W,X);
+  for(const y of tk){const s=el('span','',fmt(y));s.style.left=X(y)+'px';apl.append(s)}
+  {
+    const row=el('div','row'),nm=el('div','dates'),pl=el('div','pl');row.append(nm,pl);
+    for(const y of tk){const l=el('div','gl');l.style.left=X(y)+'px';pl.append(l)}
+    list.forEach((e,i)=>{ // one line per event, already sorted by start date
+      const x0=Math.max(9,Math.min(W-9,X(e.s))),x1=e.e==null?x0:Math.max(x0,Math.min(W,X(e.e)));
+      let label=ic(e.g)+' '+e.t,w=tw(label);const room=Math.max(W-x0,x0)-14;
+      while(w>room&&label.length>4){label=label.slice(0,-2).trimEnd()+'…';if(label.endsWith('……'))label=label.slice(0,-1);w=tw(label);if(w>room)label=label.slice(0,-1)}
+      const flip=x0+12+w>W,lo=flip?x0-12-w:x0-9,hi=Math.max(flip?x0+9:x0+12+w,x1);
+      const dt=el('div','',(e.ce=='claude'?'≈ ':'')+fmt(e.s));dt.style.top=6+i*27+'px';nm.append(dt);
+      const n=link(e,el('a','ev')),bd=badge(e.st),tx=el('span','tx',label);n.draggable=false;
+      n.setAttribute('aria-label',`${e.t}, ${e.d}, ${gn(e.g)}, ${e.st}`);
+      n.style.cssText=`left:${lo}px;width:${hi-lo}px;top:${6+i*27}px`;bd.style.left=x0-8-lo+'px';tx.style.left=(flip?0:21)+'px';n.append(bd,tx);
+      if(e.e!=null){const s=el('span','span');s.style.cssText=`left:${x0-lo}px;width:${Math.max(3,x1-x0)}px;background:${st(e.st)[1]}`;n.append(s)}
+      n.onpointermove=v=>{if(!start)tip(e,v.clientX,v.clientY)};n.onpointerleave=hide;n.onblur=hide;
+      n.onfocus=()=>{if(n.matches(':focus-visible')){const r=n.getBoundingClientRect();tip(e,Math.max(r.left,0),r.bottom-10)}};
+      pl.append(n)});
+    pl.style.height=list.length*27+10+'px';chart.append(row)}
+}
+// Drag sideways to move, Ctrl + wheel to zoom.
+let start=null,moved=false,raf=0;
+$('out').addEventListener('pointerdown',e=>{moved=false;const p=e.target.closest('.row .pl');if(!p||e.button)return;start={x:e.clientX,a:F(from),b:F(to),W:p.clientWidth}});
+addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x;if(!moved&&Math.abs(dx)<5)return;moved=true;hide();
+  cancelAnimationFrame(raf);const s0=start;raf=requestAnimationFrame(()=>{let s=-dx/s0.W*(s0.b-s0.a);s=Math.max(F(MIN)-s0.a,Math.min(F(NOW)-s0.b,s));setRange(G(s0.a+s),G(s0.b+s))})});
+addEventListener('pointerup',()=>start=null);addEventListener('pointercancel',()=>start=null);
+$('out').addEventListener('wheel',e=>{const p=e.target.closest('.pl');if(!p||!(e.ctrlKey||e.metaKey))return;e.preventDefault();const r=p.getBoundingClientRect();zoom(e.deltaY>0?1.25:.8,(e.clientX-r.left)/r.width)},{passive:false});
+$('years').onsubmit=e=>{e.preventDefault();const v=(y,k)=>$(y).value===''?NaN:Math.abs(+$(y).value)*($(k).value=='BCE'?-1:1),a=v('fy','fe'),b=v('ty','te');
+  if(!(a<b)){$('yerr').textContent='Enter two years, with From before To.';return}if(b<=MIN||a>=NOW){$('yerr').textContent='No events that far out.';return}setRange(a,b)};
+$('q').oninput=draw;$('zi').onclick=()=>zoom(.6);$('zo').onclick=()=>zoom(1.67);$('pl').onclick=()=>pan(-.4);$('pr').onclick=()=>pan(.4);
+$('scale').onchange=e=>{scale=e.target.value;draw()};
+$('view').onclick=()=>{table=!table;$('view').textContent=table?'Show as timeline':'Show as table';$('view').setAttribute('aria-pressed',table);draw()};
+$('reset').onclick=()=>{for(const k in off)off[k].clear();document.querySelectorAll('aside input[type=checkbox]').forEach(c=>c.checked=true);$('q').value='';scale='log';setRange(MIN,NOW)};
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};$('dlg').onclose=()=>$('df').src='about:blank';
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;draw()}});
+draw();
+</script>
+</body>
+</html>
