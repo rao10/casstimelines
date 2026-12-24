@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After the Fire From Heaven - Timeline</title>
+<!--
+  Snapshot of the vault notes in Timelines/Events/, made 2026-12-24.
+  To refresh: replace the JSON in <script id="data">. One object per event note:
+  t title, p note path without .md, s date_start, e date_end, d date_label,
+  st stance, g group, src source note, a article, x short description.
+-->
+<style>
+:root{--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--line:#c2c2c2;--accent:#1b64be;--hover:#eef4fc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--line:#474747;--accent:#6aabf1;--hover:#262c34;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{padding:16px;border-right:1px solid var(--grid);background:var(--card)}
+.stick{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:2px}
+h1{font-size:18px;margin:0 0 12px}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+legend,.lab{font-weight:600;margin-bottom:4px;padding:0;display:block}
+input,select,button{font:inherit;color:inherit}
+input[type=number],input[type=search],select,button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-width:0}
+button{cursor:pointer}button:hover{background:var(--hover)}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.yr{display:grid;grid-template-columns:38px minmax(0,1fr) 68px;gap:6px;align-items:center;margin-bottom:6px}
+.ck{display:flex;gap:7px;align-items:center;padding:2px 0;cursor:pointer}
+.ck .n{margin-left:auto;color:var(--ink2);font-variant-numeric:tabular-nums}
+.full{width:100%}
+main{padding:16px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.bar .sp{flex:1}
+#count{color:var(--ink2);margin:0 0 8px}
+.chart{background:var(--card);border:1px solid var(--grid);border-radius:8px}
+.axis,.row{display:grid;grid-template-columns:104px minmax(0,1fr)}
+.axis{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
+.axis .pl{position:relative;height:28px;overflow:hidden}
+.axis span{position:absolute;top:5px;transform:translateX(-50%);font-size:12px;color:var(--ink2);white-space:nowrap}
+.dates{position:relative;border-right:1px solid var(--grid)}
+.dates div,.sh{font-size:12px;color:var(--ink2);text-align:right;padding-right:8px;white-space:nowrap}
+.dates div{position:absolute;right:0;line-height:22px;font-variant-numeric:tabular-nums}
+.sh{line-height:28px}.ic{width:20px;text-align:center;flex:none}
+.row .pl{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y}
+.pl.drag{cursor:grabbing}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.ev{position:absolute;height:24px;color:var(--ink);text-decoration:none;border-radius:5px}
+.ev:hover,.ev:focus-visible{background:var(--hover);z-index:2}
+.ev:focus-visible{outline-offset:-2px}
+.ev .b{position:absolute;top:3px}
+.ev .tx{position:absolute;top:2px;font-size:12px;line-height:18px;white-space:nowrap}
+.ev .span{position:absolute;bottom:0;height:4px;border-radius:2px}
+.b{display:inline-flex;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex:none;line-height:1}
+.empty{padding:40px;text-align:center;color:var(--ink2)}
+#tip{position:fixed;z-index:20;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;box-shadow:0 4px 18px #0003;pointer-events:none}
+#tip b{display:block}#tip span{color:var(--ink2);display:block}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+td a{color:var(--accent)}td.nw{white-space:nowrap}
+dialog{width:min(1000px,94vw);height:88vh;max-height:none;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0008}
+.dh{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--grid)}
+.dh div{flex:1;min-width:0}.dh h2{font-size:16px;margin:0}.dh p{margin:0;color:var(--ink2)}
+.dh a{color:var(--accent);white-space:nowrap}
+iframe{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{border-right:0;border-bottom:1px solid var(--grid)}.stick{position:static;max-height:none}.axis,.row{grid-template-columns:78px minmax(0,1fr)}.dates div,.sh{font-size:11px;padding-right:5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="stick">
+  <h1>After the Fire From Heaven - Timeline</h1>
+  <form id="years"><fieldset><legend>Years</legend>
+    <div class="yr"><label for="fy">From</label><input type="number" id="fy" min="0" step="any"><select id="fe" aria-label="From era"><option>BCE<option>CE</select></div>
+    <div class="yr"><label for="ty">To</label><input type="number" id="ty" min="0" step="any"><select id="te" aria-label="To era"><option>BCE<option>CE</select></div>
+    <button class="full">Show these years</button>
+    <div id="yerr" role="alert"></div>
+  </fieldset></form>
+  <fieldset><label class="lab" for="q">Search</label><input class="full" type="search" id="q" placeholder="Title or description"></fieldset>
+  <fieldset id="fg"><legend>Type of event</legend></fieldset>
+  <fieldset id="fst"><legend>Stance</legend></fieldset>
+  <fieldset id="fce"><legend>Dates</legend></fieldset>
+  <fieldset id="fa"><legend>Article</legend></fieldset>
+  <button class="full" id="reset">Reset everything</button>
+</div></aside>
+<main>
+  <div class="bar" id="presets"></div>
+  <div class="bar">
+    <button id="zi">Zoom in</button><button id="zo">Zoom out</button><button id="pl">← Earlier</button><button id="pr">Later →</button>
+    <label>Scale <select id="scale"><option value="log">Compressed (more room for recent years)<option value="lin">Even</select></label>
+    <span class="sp"></span><button id="view" aria-pressed="false">Show as table</button>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div id="out"></div>
+</main>
+</div>
+<div id="tip" hidden></div>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><div><h2 id="dt"></h2><p id="dd"></p></div><a id="dl" target="_blank" rel="noopener">Open in new tab</a><button id="dx">Close</button></div>
+  <iframe id="df" title="Obsidian Publish page"></iframe>
+</dialog>
+<script id="data" type="application/json">[{"t": "Artists paint an eight-legged bison in Chauvet cave", "p": "Timelines/Events/After-the-Fire/Artists paint an eight-legged bison in Chauvet cave", "s": -35000, "e": -28000, "d": "no date in the article (Claude estimated)", "st": "mainstream", "g": "archaeology", "src": "Fire 18 - Cave Painters and a Lost Civilization", "a": "After the Fire From Heaven", "x": "In flickering light the animal seems to run."}, {"t": "Cosmic events proposed from 12,800 BC to AD 1300", "p": "Timelines/Events/After-the-Fire/Cosmic events proposed from 12,800 BC to AD 1300", "s": -12800, "e": 1300, "d": "12800, 8200, 7000, 5200, 4200, 3000, 2354, 1628, 1150, 500 and 208 BC, AD 550, 850 and 1300", "st": "alternative", "g": "cosmic", "src": "Fire 15 - Comets and Earthquakes", "a": "After the Fire From Heaven", "x": "Fourteen dates from various researchers."}, {"t": "Destruction of the large animals dated to 12,800 BC", "p": "Timelines/Events/After-the-Fire/Destruction of the large animals dated to 12,800 BC", "s": -12800, "e": null, "d": "12,800 BC", "st": "alternative", "g": "cosmic", "src": "Fire 15 - Comets and Earthquakes", "a": "After the Fire From Heaven", "x": "Most other articles put this event at about 10,900 BC."}, {"t": "Natufians live in the Levant", "p": "Timelines/Events/After-the-Fire/Natufians live in the Levant", "s": -12500, "e": -9500, "d": "no date in the article (Claude estimated)", "st": "mainstream", "g": "archaeology", "src": "Fire 17 - Mainstream and Alternative Archaeology", "a": "After the Fire From Heaven", "x": "The author finds some of its stone vases too advanced for it."}, {"t": "High civilization destroyed by comets (author's reading)", "p": "Timelines/Events/After-the-Fire/High civilization destroyed by comets (author's reading)", "s": -11000, "e": null, "d": "13,000 years ago", "st": "author view", "g": "archaeology", "src": "Fire 18 - Cave Painters and a Lost Civilization", "a": "After the Fire From Heaven", "x": "Asked as a question that the author cannot fully settle."}, {"t": "Rock carvings in the Altai Mountains", "p": "Timelines/Events/After-the-Fire/Rock carvings in the Altai Mountains", "s": -10000, "e": null, "d": "over 12,000 years old", "st": "mainstream", "g": "archaeology", "src": "Fire 04 - Siberian Rock Drawings", "a": "After the Fire From Heaven", "x": "Mammoths, elk, people and signs."}, {"t": "Stepped structure off Japan", "p": "Timelines/Events/After-the-Fire/Stepped structure off Japan", "s": -8000, "e": null, "d": "at least 8000 BC", "st": "alternative", "g": "archaeology", "src": "Fire 18 - Cave Painters and a Lost Civilization", "a": "After the Fire From Heaven", "x": "180 m long, under water."}, {"t": "Chinese observer hears a meteor", "p": "Timelines/Events/After-the-Fire/Chinese observer hears a meteor", "s": 817, "e": null, "d": "817", "st": "mainstream", "g": "cosmic", "src": "Fire 09 - Meteors That Can Be Heard", "a": "After the Fire From Heaven", "x": "Like a flock of cranes in flight."}, {"t": "Montanari hears a meteor 38 miles up", "p": "Timelines/Events/After-the-Fire/Montanari hears a meteor 38 miles up", "s": 1676, "e": null, "d": "1676", "st": "mainstream", "g": "cosmic", "src": "Fire 09 - Meteors That Can Be Heard", "a": "After the Fire From Heaven", "x": "Too far away for normal sound to arrive at once."}, {"t": "Flood story of the Bible traced to an older source", "p": "Timelines/Events/After-the-Fire/Flood story of the Bible traced to an older source", "s": 1800, "e": 1899, "d": "19th century", "st": "mainstream", "g": "history", "src": "Fire 02 - Legends of Fire and Flood", "a": "After the Fire From Heaven", "x": "The source is Sumerian."}, {"t": "Leonid meteor storm of 1833", "p": "Timelines/Events/After-the-Fire/Leonid meteor storm of 1833", "s": 1833, "e": null, "d": "1833", "st": "mainstream", "g": "cosmic", "src": "Fire 09 - Meteors That Can Be Heard", "a": "After the Fire From Heaven", "x": "Witnesses report swishing and popping."}, {"t": "Scholars collect the flood legends of northern Eurasia", "p": "Timelines/Events/After-the-Fire/Scholars collect the flood legends of northern Eurasia", "s": 1880, "e": 1920, "d": "late 19th and early 20th century", "st": "mainstream", "g": "history", "src": "Fire 02 - Legends of Fire and Flood", "a": "After the Fire From Heaven", "x": "With fire, evil suns and burning mountains."}, {"t": "Evenk blame the Tunguska blast on the Agdy", "p": "Timelines/Events/After-the-Fire/Evenk blame the Tunguska blast on the Agdy", "s": 1908, "e": null, "d": "after the event of June 1908", "st": "tradition", "g": "history", "src": "Fire 13 - Evenk, Sodom and the Lost City of Ubar", "a": "After the Fire From Heaven", "x": "Iron birds called by a shaman against another clan."}, {"t": "Rare blood mutation in an Evenk family (Rychkov)", "p": "Timelines/Events/After-the-Fire/Rare blood mutation in an Evenk family (Rychkov)", "s": 1912, "e": null, "d": "1912", "st": "disputed", "g": "life", "src": "Fire 08 - Trees and a Blood Type After Tunguska", "a": "After the Fire From Heaven", "x": "The parents saw the explosion from about 100 km away."}, {"t": "Tunguska witness Sarychev is interviewed", "p": "Timelines/Events/After-the-Fire/Tunguska witness Sarychev is interviewed", "s": 1921, "e": null, "d": "1921", "st": "mainstream", "g": "history", "src": "Fire 10 - Witnesses at Tunguska and Rupununi", "a": "After the Fire From Heaven", "x": "Noise like the wings of a frightened bird."}, {"t": "Tunguska witness Kokorin is interviewed", "p": "Timelines/Events/After-the-Fire/Tunguska witness Kokorin is interviewed", "s": 1930, "e": null, "d": "1930", "st": "mainstream", "g": "history", "src": "Fire 10 - Witnesses at Tunguska and Rupununi", "a": "After the Fire From Heaven", "x": "Heard sounds for as long as the sphere flew."}, {"t": "Philby finds the Wabar craters", "p": "Timelines/Events/After-the-Fire/Philby finds the Wabar craters", "s": 1932, "e": null, "d": "1932", "st": "mainstream", "g": "history", "src": "Fire 13 - Evenk, Sodom and the Lost City of Ubar", "a": "After the Fire From Heaven", "x": "While looking for the lost city of Ubar."}, {"t": "Rupununi fireball over British Guiana", "p": "Timelines/Events/After-the-Fire/Rupununi fireball over British Guiana", "s": 1935, "e": null, "d": "11 December 1935", "st": "disputed", "g": "cosmic", "src": "Fire 10 - Witnesses at Tunguska and Rupununi", "a": "After the Fire From Heaven", "x": "Called a possible South American Tunguska."}, {"t": "Krinov publishes 'The Tunguska Meteorite'", "p": "Timelines/Events/After-the-Fire/Krinov publishes 'The Tunguska Meteorite'", "s": 1949, "e": null, "d": "1949", "st": "mainstream", "g": "history", "src": "Fire 10 - Witnesses at Tunguska and Rupununi", "a": "After the Fire From Heaven", "x": "Contains the accounts of witnesses."}, {"t": "Expedition measures tree growth at Tunguska", "p": "Timelines/Events/After-the-Fire/Expedition measures tree growth at Tunguska", "s": 1958, "e": null, "d": "1958", "st": "mainstream", "g": "history", "src": "Fire 08 - Trees and a Blood Type After Tunguska", "a": "After the Fire From Heaven", "x": "Rings up to 9 mm wide, against 0.2-1.0 mm before."}, {"t": "Rychkov meets an Evenk woman without the Rh-D antigen", "p": "Timelines/Events/After-the-Fire/Rychkov meets an Evenk woman without the Rh-D antigen", "s": 1959, "e": null, "d": "1959", "st": "mainstream", "g": "history", "src": "Fire 08 - Trees and a Blood Type After Tunguska", "a": "After the Fire From Heaven", "x": "Very rare among the peoples of Siberia."}, {"t": "Expedition samples six thousand pines at Tunguska", "p": "Timelines/Events/After-the-Fire/Expedition samples six thousand pines at Tunguska", "s": 1968, "e": null, "d": "1968", "st": "mainstream", "g": "history", "src": "Fire 08 - Trees and a Blood Type After Tunguska", "a": "After the Fire From Heaven", "x": "Confirms the faster growth."}, {"t": "Keay explains the sounds of meteors", "p": "Timelines/Events/After-the-Fire/Keay explains the sounds of meteors", "s": 1980, "e": null, "d": "1980", "st": "mainstream", "g": "history", "src": "Fire 09 - Meteors That Can Be Heard", "a": "After the Fire From Heaven", "x": "Radio waves make nearby objects vibrate."}, {"t": "Brightman publishes 'The Windigo in the Material World'", "p": "Timelines/Events/After-the-Fire/Brightman publishes 'The Windigo in the Material World'", "s": 1988, "e": null, "d": "1988", "st": "mainstream", "g": "history", "src": "Fire 05 - Werewolves, Vampires and Cannibals", "a": "After the Fire From Heaven", "x": "On the cannibal monster of the Algonquian peoples."}, {"t": "Ubar located with satellite images", "p": "Timelines/Events/After-the-Fire/Ubar located with satellite images", "s": 1992, "e": null, "d": "no date in the article (Claude estimated)", "st": "mainstream", "g": "archaeology", "src": "Fire 13 - Evenk, Sodom and the Lost City of Ubar", "a": "After the Fire From Heaven", "x": "It had fallen into a sinkhole."}, {"t": "Clube reports on the hazard from fireballs and comets", "p": "Timelines/Events/After-the-Fire/Clube reports on the hazard from fireballs and comets", "s": 1996, "e": null, "d": "4 June 1996", "st": "mainstream", "g": "history", "src": "Fire 19 - Clube on Comets and Civilization", "a": "After the Fire From Heaven", "x": "Says that elites suppress public panic."}, {"t": "Lewis publishes 'Rain of Iron and Ice'", "p": "Timelines/Events/After-the-Fire/Lewis publishes 'Rain of Iron and Ice'", "s": 1997, "e": null, "d": "1997", "st": "mainstream", "g": "history", "src": "Fire 15 - Comets and Earthquakes", "a": "After the Fire From Heaven", "x": "Some known earthquakes may have been impacts."}, {"t": "Rutherford and Lindquist show hidden genetic variation", "p": "Timelines/Events/After-the-Fire/Rutherford and Lindquist show hidden genetic variation", "s": 1998, "e": null, "d": "1998", "st": "mainstream", "g": "life", "src": "Fire 12 - Electromagnetic Fields and Genetic Change", "a": "After the Fire From Heaven", "x": "Stress reveals variation in fruit flies."}, {"t": "Koch publishes 'The Diluvian Impact'", "p": "Timelines/Events/After-the-Fire/Koch publishes 'The Diluvian Impact'", "s": 2000, "e": null, "d": "2000 (also cited as 1998)", "st": "mainstream", "g": "history", "src": "Fire 03 - Koch and the Three Evil Suns", "a": "After the Fire From Heaven", "x": "Legends of fire and flood from Eurasia."}, {"t": "Stoyanov publishes 'The Other God'", "p": "Timelines/Events/After-the-Fire/Stoyanov publishes 'The Other God'", "s": 2000, "e": null, "d": "2000", "st": "mainstream", "g": "history", "src": "Fire 03 - Koch and the Three Evil Suns", "a": "After the Fire From Heaven", "x": "On the oldest forms of dualism."}, {"t": "Vitim meteorite falls in Siberia", "p": "Timelines/Events/After-the-Fire/Vitim meteorite falls in Siberia", "s": 2002, "e": null, "d": "25 September 2002", "st": "mainstream", "g": "cosmic", "src": "Fire 11 - The Vitim Meteorite of 2002", "a": "After the Fire From Heaven", "x": "Buzzing, glowing lamps and lights on fence posts."}, {"t": "Silagadze links the Tunguska anomaly with electrophonic meteors", "p": "Timelines/Events/After-the-Fire/Silagadze links the Tunguska anomaly with electrophonic meteors", "s": 2003, "e": null, "d": "2003 (also cited as 2008)", "st": "mainstream", "g": "history", "src": "Fire 07 - The Tunguska Genetic Anomaly", "a": "After the Fire From Heaven", "x": "The main source of the article."}, {"t": "Malkowski publishes 'Before the Pharaohs'", "p": "Timelines/Events/After-the-Fire/Malkowski publishes 'Before the Pharaohs'", "s": 2005, "e": null, "d": "2005", "st": "mainstream", "g": "history", "src": "Fire 17 - Mainstream and Alternative Archaeology", "a": "After the Fire From Heaven", "x": "Prehistory compared with a crime scene."}, {"t": "Franzén links rapid climate shifts with cosmic activity", "p": "Timelines/Events/After-the-Fire/Franzén links rapid climate shifts with cosmic activity", "s": 2007, "e": null, "d": "2007", "st": "mainstream", "g": "history", "src": "Fire 15 - Comets and Earthquakes", "a": "After the Fire From Heaven", "x": "In a paper on peatlands and ice ages."}, {"t": "Sinkhole opens in Guatemala City", "p": "Timelines/Events/After-the-Fire/Sinkhole opens in Guatemala City", "s": 2007, "e": null, "d": "February 2007", "st": "mainstream", "g": "earth", "src": "Fire 14 - Sinkholes and Long Hair", "a": "After the Fire From Heaven", "x": "About 30 stories deep."}, {"t": "Azéma and Rivère show movement in cave paintings", "p": "Timelines/Events/After-the-Fire/Azéma and Rivère show movement in cave paintings", "s": 2012, "e": null, "d": "no date in the article (Claude estimated)", "st": "mainstream", "g": "history", "src": "Fire 18 - Cave Painters and a Lost Civilization", "a": "After the Fire From Heaven", "x": "Layered images seem to move in flickering light."}]</script>
+<script>
+const SITE='https://publish.obsidian.md/cassquotes/';
+const $=i=>document.getElementById(i);
+const EV=JSON.parse($('data').textContent);
+for(const e of EV)e.ce=e.d.includes('Claude estimated')?'claude':'source';
+const STANCE={mainstream:['M','#257de0','#fff'],disputed:['D','#f09a00','#191919'],alternative:['A','#7b3fc4','#fff'],'author view':['V','#d42a3c','#fff'],tradition:['T','#008a17','#fff']};
+const GROUP={climate:'Climate',cosmic:'Cosmic',earth:'Earth',life:'Life',archaeology:'Archaeology','giza-atlantis':'Giza and Atlantis',history:'History'};
+const ICON={climate:'❄️',cosmic:'☄️',earth:'🌋',life:'🐾',archaeology:'🏺','giza-atlantis':'🔱',history:'📜'};
+const ic=k=>ICON[k]||'•',gn=k=>GROUP[k]||k;
+const st=k=>STANCE[k]||['?','#666','#fff'];
+const NOW=2030,MIN=-36000;
+const PRESETS=[['All',MIN,NOW,'log'],['Prehistory',-35500,-7500,'lin'],['Early reports and Tunguska',1660,1955,'lin'],['Recent research',1955,NOW,'lin']];
+const url=p=>SITE+p.split('/').map(s=>encodeURIComponent(s).replace(/%20/g,'+')).join('/');
+const fmt=y=>{const a=Math.round(Math.abs(y));const s=a>=10000?a.toLocaleString('en-US'):String(a);return y<0?s+' BCE':(y<1000?s+' CE':s)};
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const badge=k=>{const[l,c,i]=st(k),b=el('span','b',l);b.style.background=c;b.style.color=i;return b};
+let from=MIN,to=NOW,scale='log',table=false;
+const off={g:new Set,st:new Set,a:new Set,ce:new Set};
+// The compressed scale is logarithmic in years before 2060.
+const F=y=>scale=='log'?-Math.log10(2060-y):y, G=v=>scale=='log'?2060-Math.pow(10,-v):v;
+
+function checks(id,key,names){
+  const box=$(id),keys=[...new Set([...Object.keys(names),...EV.map(e=>e[key])])];
+  for(const k of keys){const n=EV.filter(e=>e[key]==k).length;if(!n)continue;
+    const l=el('label','ck'),c=el('input');c.type='checkbox';c.checked=true;
+    c.onchange=()=>{c.checked?off[key].delete(k):off[key].add(k);draw()};
+    l.append(c);if(key=='st')l.append(badge(k));if(key=='g')l.append(el('span','ic',ic(k)));l.append(el('span','',names[k]||k[0].toUpperCase()+k.slice(1)),el('span','n',n));box.append(l)}
+}
+checks('fg','g',GROUP);checks('fst','st',Object.fromEntries(Object.keys(STANCE).map(k=>[k,k[0].toUpperCase()+k.slice(1)])));checks('fa','a',{});checks('fce','ce',{source:'Given by the source',claude:'≈ Claude estimated'});
+for(const p of PRESETS){const b=el('button','',p[0]);b.onclick=()=>{scale=p[3];setRange(p[1],p[2])};$('presets').append(b)}
+
+function setRange(a,b){
+  a=Math.max(MIN,a);b=Math.min(NOW,b);if(b-a<2){const m=Math.min(NOW-1,Math.max(MIN+1,(a+b)/2));a=m-1;b=m+1}
+  from=a;to=b;draw();
+}
+function zoom(k,at=.5){const a=F(from),b=F(to),m=a+(b-a)*at,lo=F(MIN),hi=F(NOW);setRange(G(Math.max(lo,m-(m-a)*k)),G(Math.min(hi,m+(b-m)*k)))}
+function pan(d){const a=F(from),b=F(to),lo=F(MIN),hi=F(NOW);let s=(b-a)*d;s=Math.max(lo-a,Math.min(hi-b,s));setRange(G(a+s),G(b+s))}
+
+const ctx=document.createElement('canvas').getContext('2d');ctx.font='12px system-ui,"Segoe UI",sans-serif';
+const tw=s=>Math.ceil(ctx.measureText(s).width)+4;
+function ticks(W,X){
+  let c=[];
+  if(scale=='log')c=[-800000,-400000,-200000,-100000,-50000,-30000,-20000,-10000,-5000,-3000,-2000,-1000,1,500,1000,1500,1700,1800,1900,1950,1980,2000,2010,2020].filter(y=>y>=from&&y<=to);
+  if(c.length<3){const raw=(to-from)/Math.max(2,W/110),m=Math.pow(10,Math.floor(Math.log10(raw)));const s=Math.max(1,[1,2,5,10].map(k=>k*m).find(k=>k>=raw));c=[];for(let y=Math.ceil(from/s)*s;y<=to;y+=s)c.push(y||1)}
+  let last=-99;return c.filter(y=>{const x=X(y);if(x<36||x>W-36||x-last<84)return false;last=x;return true});
+}
+function open_(e){return ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button)return;ev.preventDefault();if(moved&&ev.detail)return;
+  hide();$('dt').textContent=e.t;$('dd').textContent=e.d+' · '+e.st+' · '+gn(e.g);$('dl').href=url(e.p);$('df').src=url(e.p);$('dlg').showModal()}}
+function tip(e,x,y){const t=$('tip');t.replaceChildren(el('b','',e.t),el('span','',e.d+' · '+e.st),el('span','',ic(e.g)+' '+gn(e.g)),document.createTextNode(e.x),el('span','',e.a));t.hidden=false;
+  const r=t.getBoundingClientRect();t.style.left=Math.max(4,Math.min(x+14,innerWidth-r.width-8))+'px';t.style.top=(y+18+r.height>innerHeight?Math.max(4,y-r.height-10):y+18)+'px'}
+const hide=()=>$('tip').hidden=true;
+function link(e,n){n.href=url(e.p);n.target='_blank';n.rel='noopener';n.onclick=open_(e);return n}
+
+function draw(){
+  hide();const abs=y=>Math.round(Math.abs(y)*10)/10;
+  $('fy').value=abs(from);$('fe').value=from<0?'BCE':'CE';$('ty').value=abs(to);$('te').value=to<0?'BCE':'CE';$('scale').value=scale;$('yerr').textContent='';
+  [...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(from-PRESETS[i][1])<.5&&Math.abs(to-PRESETS[i][2])<.5));
+  const q=$('q').value.trim().toLowerCase();
+  const list=EV.filter(e=>!off.g.has(e.g)&&!off.st.has(e.st)&&!off.a.has(e.a)&&!off.ce.has(e.ce)&&e.s<=to&&(e.e??e.s)>=from&&(!q||(e.t+' '+e.x+' '+e.d).toLowerCase().includes(q)));
+  $('count').textContent=`${list.length} of ${EV.length} events, ${fmt(from)} to ${fmt(to)}. Click an event to read it.`;
+  const out=$('out');
+  if(!list.length){out.replaceChildren(el('div','chart empty','No events match. Widen the years or tick more filters.'));return}
+  table?drawTable(out,list):drawChart(out,list);
+}
+function drawTable(out,list){
+  const w=el('div','chart tw'),t=el('table'),h=el('tr');['Date','Event','Type','Stance','Source'].forEach(x=>h.append(el('th','',x)));t.append(h);
+  for(const e of list){const r=el('tr'),c=el('td'),s=el('td','nw');c.append(link(e,el('a','',e.t)),el('div','',e.x));s.append(badge(e.st),' '+e.st);
+    r.append(el('td','',e.d),c,el('td','nw',ic(e.g)+' '+gn(e.g)),s,el('td','',e.src));t.append(r)}
+  w.append(t);out.replaceChildren(w);
+}
+function drawChart(out,list){
+  const chart=el('div','chart'),ax=el('div','axis'),apl=el('div','pl');ax.append(el('div','sh','Starts'),apl);chart.append(ax);out.replaceChildren(chart);
+  const W=apl.clientWidth,a=F(from),b=F(to),X=y=>(F(y)-a)/(b-a)*W,tk=ticks(W,X);
+  for(const y of tk){const s=el('span','',fmt(y));s.style.left=X(y)+'px';apl.append(s)}
+  {
+    const row=el('div','row'),nm=el('div','dates'),pl=el('div','pl');row.append(nm,pl);
+    for(const y of tk){const l=el('div','gl');l.style.left=X(y)+'px';pl.append(l)}
+    list.forEach((e,i)=>{ // one line per event, already sorted by start date
+      const x0=Math.max(9,Math.min(W-9,X(e.s))),x1=e.e==null?x0:Math.max(x0,Math.min(W,X(e.e)));
+      let label=ic(e.g)+' '+e.t,w=tw(label);const room=Math.max(W-x0,x0)-14;
+      while(w>room&&label.length>4){label=label.slice(0,-2).trimEnd()+'…';if(label.endsWith('……'))label=label.slice(0,-1);w=tw(label);if(w>room)label=label.slice(0,-1)}
+      const flip=x0+12+w>W,lo=flip?x0-12-w:x0-9,hi=Math.max(flip?x0+9:x0+12+w,x1);
+      const dt=el('div','',(e.ce=='claude'?'≈ ':'')+fmt(e.s));dt.style.top=6+i*27+'px';nm.append(dt);
+      const n=link(e,el('a','ev')),bd=badge(e.st),tx=el('span','tx',label);n.draggable=false;
+      n.setAttribute('aria-label',`${e.t}, ${e.d}, ${gn(e.g)}, ${e.st}`);
+      n.style.cssText=`left:${lo}px;width:${hi-lo}px;top:${6+i*27}px`;bd.style.left=x0-8-lo+'px';tx.style.left=(flip?0:21)+'px';n.append(bd,tx);
+      if(e.e!=null){const s=el('span','span');s.style.cssText=`left:${x0-lo}px;width:${Math.max(3,x1-x0)}px;background:${st(e.st)[1]}`;n.append(s)}
+      n.onpointermove=v=>{if(!start)tip(e,v.clientX,v.clientY)};n.onpointerleave=hide;n.onblur=hide;
+      n.onfocus=()=>{if(n.matches(':focus-visible')){const r=n.getBoundingClientRect();tip(e,Math.max(r.left,0),r.bottom-10)}};
+      pl.append(n)});
+    pl.style.height=list.length*27+10+'px';chart.append(row)}
+}
+// Drag sideways to move, Ctrl + wheel to zoom.
+let start=null,moved=false,raf=0;
+$('out').addEventListener('pointerdown',e=>{moved=false;const p=e.target.closest('.row .pl');if(!p||e.button)return;start={x:e.clientX,a:F(from),b:F(to),W:p.clientWidth}});
+addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x;if(!moved&&Math.abs(dx)<5)return;moved=true;hide();
+  cancelAnimationFrame(raf);const s0=start;raf=requestAnimationFrame(()=>{let s=-dx/s0.W*(s0.b-s0.a);s=Math.max(F(MIN)-s0.a,Math.min(F(NOW)-s0.b,s));setRange(G(s0.a+s),G(s0.b+s))})});
+addEventListener('pointerup',()=>start=null);addEventListener('pointercancel',()=>start=null);
+$('out').addEventListener('wheel',e=>{const p=e.target.closest('.pl');if(!p||!(e.ctrlKey||e.metaKey))return;e.preventDefault();const r=p.getBoundingClientRect();zoom(e.deltaY>0?1.25:.8,(e.clientX-r.left)/r.width)},{passive:false});
+$('years').onsubmit=e=>{e.preventDefault();const v=(y,k)=>$(y).value===''?NaN:Math.abs(+$(y).value)*($(k).value=='BCE'?-1:1),a=v('fy','fe'),b=v('ty','te');
+  if(!(a<b)){$('yerr').textContent='Enter two years, with From before To.';return}if(b<=MIN||a>=NOW){$('yerr').textContent='No events that far out.';return}setRange(a,b)};
+$('q').oninput=draw;$('zi').onclick=()=>zoom(.6);$('zo').onclick=()=>zoom(1.67);$('pl').onclick=()=>pan(-.4);$('pr').onclick=()=>pan(.4);
+$('scale').onchange=e=>{scale=e.target.value;draw()};
+$('view').onclick=()=>{table=!table;$('view').textContent=table?'Show as timeline':'Show as table';$('view').setAttribute('aria-pressed',table);draw()};
+$('reset').onclick=()=>{for(const k in off)off[k].clear();document.querySelectorAll('aside input[type=checkbox]').forEach(c=>c.checked=true);$('q').value='';scale='log';setRange(MIN,NOW)};
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};$('dlg').onclose=()=>$('df').src='about:blank';
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;draw()}});
+draw();
+</script>
+</body>
+</html>
